@@ -232,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Save original content so we can restore it later
   const original = items.map(el => {
     const img = el.querySelector("img");
-    const titleEl = el.querySelector(".efa-container p b") || el.querySelector(".efa-container p"); // <p><b>...</b></p> or fallback
+    const titleEl = el.querySelector(".efa-container p");
     const descEl  = (() => {
       const ps = el.querySelectorAll(".efa-container p");
       return ps[1] || ps[0]; // second <p> is description, fallback to first
@@ -248,12 +248,12 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const page2 = [
-    { imgSrc: "image/efaculator1.png", imgAlt: "new1", titleHTML: "Efaculator", descHTML: "The Simple Calculator project delivers a user-friendly, web-based application for performing essential arithmetic operations, including addition, subtraction, multiplication, and division.", link: "https://efatha.github.io/Efaculator/" },
-    { imgSrc: "image/EGT.png", imgAlt: "new2", titleHTML: "Goods Tracker", descHTML: "Track your goods and finances with clarity. EGT keeps your records accurate and accessible.", link: "https://efatha.github.io/Goodtracker/"  },
-    { imgSrc: "image/HomeQuestEmailTemplate.png", imgAlt: "new3", titleHTML: "HomeQuest-Email-Template", descHTML: "Completed various freelance projects for clients, ranging from small business websites to custom web applications. Notably, I developed an 'Email Template HomeQuest' project, which involved creating a professional and user-friendly email design to enhance client communication. Each project involved close collaboration with clients to meet their specific needs.", link: "https://efatha.github.io/HomeQuest-Email-Template/"  },
-    { imgSrc: "image/SmartNote.png", imgAlt: "new4", titleHTML: "MemoWise", descHTML: "Memo Wise is a modern, intuitive note-taking and reminder web application designed to help users capture ideas, organize thoughts, and manage tasks effectively. Developed using HTML, CSS, and JavaScript, the project features a clean and responsive interface that allows users to create, edit, delete, and categorize notes seamlessly.", link: "https://stirring-alfajores-d31cd2.netlify.app/" },
-    { imgSrc: "image/study.png", imgAlt: "new5", titleHTML: "CommonBlog.com", descHTML: "CommonBlog is a community-driven platform designed to encourage meaningful conversations, idea sharing, and collaboration among people with common interests.", link: "https://real-time-multi-user.onrender.com" },
-    { imgSrc: "image/freepik__make-a-book-design-on-which-its-written-efathas-di__99477.jpeg", imgAlt: "English Dictionary", titleHTML: "English Dictionary", descHTML: "This English Dictionary web application provides accurate definitions through a responsive, user-focused interface connected to a dictionary API. It demonstrates practical API integration, clear information design, and accessible web development.", link: "https://efatha.github.io/English-Dictionary-by-Efatha/" }
+    { imgSrc: "image/efaculator1.png", imgAlt: "new1", titleHTML: "<b>Efaculator</b>", descHTML: "The Simple Calculator project delivers a user-friendly, web-based application for performing essential arithmetic operations, including addition, subtraction, multiplication, and division.", link: "https://efatha.github.io/Efaculator/" },
+    { imgSrc: "image/Landing Page.png", imgAlt: "Movie Shelter", titleHTML: "<b>Movie Shelter</b>", descHTML: "I ensure that websites are compatible across different browsers, including Chrome, Firefox, Safari, and Edge, providing a consistent user experience. This project has demostrated my skills on handling APIs by implementing fetched Data in my web pages and tailor them smoothly", link: "https://efatha.github.io/Movie-shelter/"  },
+    { imgSrc: "image/HomeQuestEmailTemplate.png", imgAlt: "new3", titleHTML: "<b>HomeQuest-Email-Template</b>", descHTML: "Completed various freelance projects for clients, ranging from small business websites to custom web applications. Notably, I developed an 'Email Template HomeQuest' project, which involved creating a professional and user-friendly email design to enhance client communication. Each project involved close collaboration with clients to meet their specific needs.", link: "https://efatha.github.io/HomeQuest-Email-Template/"  },
+    { imgSrc: "image/SmartNote.png", imgAlt: "new4", titleHTML: "<b>MemoWise</b>", descHTML: "Memo Wise is a modern, intuitive note-taking and reminder web application designed to help users capture ideas, organize thoughts, and manage tasks effectively. Developed using HTML, CSS, and JavaScript, the project features a clean and responsive interface that allows users to create, edit, delete, and categorize notes seamlessly.", link: "https://stirring-alfajores-d31cd2.netlify.app/" },
+    { imgSrc: "image/study.png", imgAlt: "new5", titleHTML: "<b>CommonBlog.com</b>", descHTML: "CommonBlog is a community-driven platform designed to encourage meaningful conversations, idea sharing, and collaboration among people with common interests.", link: "https://real-time-multi-user.onrender.com" },
+    { imgSrc: "image/freepik__make-a-book-design-on-which-its-written-efathas-di__99477.jpeg", imgAlt: "English Dictionary", titleHTML: "<b>English Dictionary</b>", descHTML: "This English Dictionary web application provides accurate definitions through a responsive, user-focused interface connected to a dictionary API. It demonstrates practical API integration, clear information design, and accessible web development.", link: "https://efatha.github.io/English-Dictionary-by-Efatha/" }
   ];
 
   const projectCatalog = [...original, ...page2];
@@ -291,7 +291,7 @@ document.addEventListener("DOMContentLoaded", () => {
     el.style.opacity = "1";
     // Ensure images scale well when swapping
     const img = el.querySelector("img");
-    if (img) img.style.transition = `opacity ${DURATION}ms ease`;
+    if (img) img.style.transition = `opacity ${DURATION}ms ease, transform 0.45s ease`;
   });
 
   // Helpers
@@ -327,12 +327,12 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => {
           img.setAttribute("src", data.imgSrc);
           if (data.imgAlt) img.setAttribute("alt", data.imgAlt);
-          img.style.opacity = "1";
+          img.style.opacity = "";
         }, 100);
       }
 
       // Update title (first <p> <b> usually)
-      const titleEl = el.querySelector(".efa-container p b") || el.querySelector(".efa-container p");
+      const titleEl = el.querySelector(".efa-container p");
       if (titleEl) titleEl.innerHTML = data.titleHTML || "";
 
       // Update description (second <p>)
