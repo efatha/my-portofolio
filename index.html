@@ -3,7 +3,7 @@
 <title>Efatha Rutakaza | Portfolio</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="styles.css?v=swap">
+<link rel="stylesheet" href="styles.css?v=mobilehero">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
 <link rel="stylesheet" href="../../cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
@@ -42,37 +42,98 @@
 
   <!-- Header -->
   <header id="portfolio">
-    <a href="#"><img src="image/efathag.jpg" style="width:35%;" height="190px" class="efa-circle efa-right efa-margin efa-hide-large efa-hover-opacity" alt="efakamp"></a>
-    <span class="efa-button efa-hide-large efa-xxlarge efa-hover-text-grey" onclick="efa_open()"><i class="fa fa-bars"></i></span>
-    <div class="efa-container">
-    <h1><b>My Portfolio</b></h1>
-    <div class="efa-section efa-bottombar efa-padding-16">
-      <span class="efa-margin-right">Filter:</span> 
-      <button class="efa-button efa-black">ALL</button>
-      <button class="efa-button efa-white"><i class="fa fa-diamond efa-margin-right"></i>Design</button>
-      <button class="efa-button efa-white efa-hide-small"><i class="fa fa-photo efa-margin-right"></i>Photos</button>
-      <button class="efa-button efa-white efa-hide-small"><i class="fa fa-map-pin efa-margin-right"></i>Art</button>
+    <div class="desktop-header">
+      <a href="#"><img src="image/efathag.jpg" style="width:35%;" height="190px" class="efa-circle efa-right efa-margin efa-hide-large efa-hover-opacity" alt="efakamp"></a>
+      <span class="efa-button efa-hide-large efa-xxlarge efa-hover-text-grey" onclick="efa_open()"><i class="fa fa-bars"></i></span>
+      <div class="efa-container">
+      <h1><b>My Portfolio</b></h1>
+      <div class="efa-section efa-bottombar efa-padding-16">
+        <span class="efa-margin-right">Filter:</span>
+        <button class="efa-button efa-black">ALL</button>
+        <button class="efa-button efa-white"><i class="fa fa-diamond efa-margin-right"></i>Design</button>
+        <button class="efa-button efa-white efa-hide-small"><i class="fa fa-photo efa-margin-right"></i>Photos</button>
+        <button class="efa-button efa-white efa-hide-small"><i class="fa fa-map-pin efa-margin-right"></i>Art</button>
+      </div>
+      </div>
     </div>
+
+    <div class="mobile-hero">
+      <div class="mobile-hero-bar">
+        <div class="mobile-brand">
+          <span class="mobile-mark" aria-hidden="true">ER</span>
+          <span class="mobile-brand-copy">
+            <strong>Efatha <em>Rutakaza</em></strong>
+            <small>Web Developer &amp; Designer</small>
+          </span>
+        </div>
+        <button type="button" class="mobile-menu" aria-label="Open menu" onclick="efa_open()">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 7h14M5 12h14M5 17h14"/></svg>
+        </button>
+      </div>
+
+      <p class="mobile-status"><span aria-hidden="true"></span> Available for new projects</p>
+
+      <div class="mobile-stage">
+        <img class="mobile-portrait" src="image/efathag.jpg" alt="Efatha Rutakaza">
+        <h1><span>Hi, I'm</span>Efatha.</h1>
+      </div>
+
+      <p class="mobile-role">Full-Stack Web Developer<br>&amp; Software Engineer</p>
+      <p class="mobile-lead">I combine creativity, technology, and problem-solving to build meaningful web applications and AI-powered experiences that make a difference.</p>
+
+      <div class="mobile-actions">
+        <a class="mobile-primary" href="#work"><span aria-hidden="true">&lt;/&gt;</span> View My Work</a>
+        <a class="mobile-secondary" href="./doc/EFATHA_RUTAKAZA_Resume.pdf" download="Efatha-Rutakaza-Resume.pdf">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+          Download CV
+        </a>
+      </div>
+
+      <div class="mobile-filters" role="toolbar" aria-label="Project filters">
+        <button type="button" class="is-active" data-filter="all" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+          All Projects
+        </button>
+        <button type="button" data-filter="design" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 100 18 2.2 2.2 0 01-2.1-2.2c0-.6.2-1.1.6-1.5.4-.4.6-.9.6-1.4a1.5 1.5 0 011.5-1.5H15a4 4 0 004-4c0-3.3-3.1-6.4-7-6.4zM7.5 10.2a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm2.6-3a1.1 1.1 0 110-2.2 1.1 1.1 0 010 2.2zm3.6.2a1.1 1.1 0 110-2.2 1.1 1.1 0 010 2.2z"/></svg>
+          Design
+        </button>
+        <button type="button" data-filter="development" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>
+          Development
+        </button>
+        <button type="button" data-filter="ai" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2l1.6 5.2L19 9l-5.4 1.8L12 16l-1.6-5.2L5 9l5.4-1.8L12 2zm7 11l.8 2.4L22 16l-2.2.7L19 19l-.8-2.3L16 16l2.2-.6L19 13z"/></svg>
+          AI
+        </button>
+      </div>
+
+      <a class="mobile-scroll" href="#work">
+        <span class="mobile-scroll-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </span>
+        Scroll to explore
+      </a>
     </div>
   </header>
   
   <!-- First Photo Grid-->
-  <div class="efa-row-padding firstGrid">
-    <div class="efa-third efa-container efa-margin-bottom efborder">
+  <div class="efa-row-padding firstGrid" id="work">
+    <div class="efa-third efa-container efa-margin-bottom efborder" data-track="design">
       <a href="https://efatha.github.io/News-homepage-main/"><img src="image/desktop-preview.jpg" alt="day" style="width:100%" class="efa-hover-opacity"></a>
       <div class="efa-container efa-white">
         <p><b>The News Homepage project</b></p>
         <p>The primary goal is to create a user-friendly interface that effectively presents news content, ensuring a seamless experience across various devices. This project showcases my skills in front-end development, including HTML, CSS, and JavaScript, as well as my ability to create modern, user-centric websites that effectively communicate complex information.</p>
       </div>
     </div>
-    <div class="efa-third efa-container efa-margin-bottom efborder">
+    <div class="efa-third efa-container efa-margin-bottom efborder" data-track="ai">
      <a href="https://e-chatai.onrender.com"><img src="image/e-chatByEfathaRutakaza.png" alt="Norway" style="width:100%" class="efa-hover-opacity"></a> 
       <div class="efa-container efa-white">
         <p><b>E-CHAT – AI Chat Assistant</b> <i>by Efatha</i> </p>
         <p>E-CHAT is a sleek, AI-powered chatbot interface designed for fast, smart, and intuitive digital communication. With a futuristic look and responsive layout, it blends tech and design into a clean user experience.</p>
       </div>
     </div>
-    <div class="efa-third efa-container efborder">
+    <div class="efa-third efa-container efborder" data-track="design">
       <a href="https://ecommerce-product-page-eosin.vercel.app/"><img src="image/desktop-preview (2).jpg" alt="kamp" style="width:100%" class="efa-hover-opacity"></a>
       <div class="efa-container efa-white">
         <p><b>My web experience/ E-commerce</b></p>
@@ -83,21 +144,21 @@
   
   <!-- Second Photo Grid-->
   <div class="efa-row-padding secondGrid">
-    <div class="efa-third efa-container efa-margin-bottom efborder">
+    <div class="efa-third efa-container efa-margin-bottom efborder" data-track="development">
       <a href="https://e-support-hub.vercel.app/"><img src="image/e-support-hub.png" alt="E-Support Hub" class="efa-hover-opacity project-shot"></a>
       <div class="efa-container efa-white">
         <p><b>E-Support Hub</b></p>
         <p>`E-Support Hub` is a full-stack support platform built with Vue.js, Spring Boot, Java, PostgreSQL, and Docker. It demonstrates the ability to transform real-world support workflows into a responsive, intuitive, and polished digital experience.</p>
       </div>
     </div>
-    <div class="efa-third efa-container efa-margin-bottom efborder">
+    <div class="efa-third efa-container efa-margin-bottom efborder" data-track="design">
       <a href="https://travel-agency-app-phi.vercel.app/"><img src="image/east-africa-travel.jpg?v=logo" alt="East Africa travel agency" class="efa-hover-opacity middle-shot"></a> 
       <div class="efa-container efa-white">
         <p><b>East Africa Travel</b></p>
         <p>A travel agency site for trips across Uganda, Tanzania, and Kenya. It presents destinations, routes, and booking details in a clear layout so travelers can plan a safari or city stay without digging through clutter.</p>
       </div>
     </div>
-    <div class="efa-third efa-container efborder">
+    <div class="efa-third efa-container efborder" data-track="development">
       <a href="https://efatha.github.io/Goodtracker/"><img src="image/EGT.png" alt="EGT" class="efa-hover-opacity project-shot"></a>
       <div class="efa-container efa-white">
         <p><b>Goods Tracker - EGT</b></p>
@@ -105,6 +166,7 @@
       </div>
     </div>
   </div>
+  <p class="filter-empty" id="filter-empty" hidden>No projects in this group yet.</p>
 
   <!-- Pagination -->
   <div class="efa-center efa-padding-32">
@@ -350,7 +412,7 @@ function efa_close() {
 }
 </script>-->
 <script src="https://unpkg.com/scrollreveal"></script>
-<script src="index.js?v=swap"></script>
+<script src="index.js?v=mobilehero"></script>
 </body>
 
 <!-- Mirrored from www.efaschools.com/efacss/tryit.asp?filename=tryefacss_templates_portfolio&stacked=h by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 27 Jan 2020 01:36:24 GMT -->

@@ -35,6 +35,20 @@ function changePage(direction) {
   goToPage(newPage);
 }
 
+function efa_open() {
+  const sidebar = document.getElementById("mySidebar");
+  const overlay = document.getElementById("myOverlay");
+  if (sidebar) sidebar.style.display = "block";
+  if (overlay) overlay.style.display = "block";
+}
+
+function efa_close() {
+  const sidebar = document.getElementById("mySidebar");
+  const overlay = document.getElementById("myOverlay");
+  if (sidebar) sidebar.style.display = "none";
+  if (overlay) overlay.style.display = "none";
+}
+
 
 const CONTACT_API = "https://my-portofolio-j8da.onrender.com/api/contact";
 const PIPELINE_STEPS = ["validate", "persist", "notify", "receipt"];
@@ -243,38 +257,56 @@ document.addEventListener("DOMContentLoaded", () => {
       imgAlt: img ? img.getAttribute("alt") : "",
       link: el.querySelector("a") ? el.querySelector("a").getAttribute("href") : "",
       titleHTML: titleEl ? titleEl.innerHTML : "",
-      descHTML: descEl ? descEl.innerHTML : ""
+      descHTML: descEl ? descEl.innerHTML : "",
+      track: el.getAttribute("data-track") || "development"
     };
   });
 
   const page2 = [
-    { imgSrc: "image/efaculator1.png", imgAlt: "new1", titleHTML: "<b>Efaculator</b>", descHTML: "The Simple Calculator project delivers a user-friendly, web-based application for performing essential arithmetic operations, including addition, subtraction, multiplication, and division.", link: "https://efatha.github.io/Efaculator/" },
-    { imgSrc: "image/Landing Page.png", imgAlt: "Movie Shelter", titleHTML: "<b>Movie Shelter</b>", descHTML: "I ensure that websites are compatible across different browsers, including Chrome, Firefox, Safari, and Edge, providing a consistent user experience. This project has demostrated my skills on handling APIs by implementing fetched Data in my web pages and tailor them smoothly", link: "https://efatha.github.io/Movie-shelter/"  },
-    { imgSrc: "image/HomeQuestEmailTemplate.png", imgAlt: "new3", titleHTML: "<b>HomeQuest-Email-Template</b>", descHTML: "Completed various freelance projects for clients, ranging from small business websites to custom web applications. Notably, I developed an 'Email Template HomeQuest' project, which involved creating a professional and user-friendly email design to enhance client communication. Each project involved close collaboration with clients to meet their specific needs.", link: "https://efatha.github.io/HomeQuest-Email-Template/"  },
-    { imgSrc: "image/SmartNote.png", imgAlt: "new4", titleHTML: "<b>MemoWise</b>", descHTML: "Memo Wise is a modern, intuitive note-taking and reminder web application designed to help users capture ideas, organize thoughts, and manage tasks effectively. Developed using HTML, CSS, and JavaScript, the project features a clean and responsive interface that allows users to create, edit, delete, and categorize notes seamlessly.", link: "https://stirring-alfajores-d31cd2.netlify.app/" },
-    { imgSrc: "image/study.png", imgAlt: "new5", titleHTML: "<b>CommonBlog.com</b>", descHTML: "CommonBlog is a community-driven platform designed to encourage meaningful conversations, idea sharing, and collaboration among people with common interests.", link: "https://real-time-multi-user.onrender.com" },
-    { imgSrc: "image/freepik__make-a-book-design-on-which-its-written-efathas-di__99477.jpeg", imgAlt: "English Dictionary", titleHTML: "<b>English Dictionary</b>", descHTML: "This English Dictionary web application provides accurate definitions through a responsive, user-focused interface connected to a dictionary API. It demonstrates practical API integration, clear information design, and accessible web development.", link: "https://efatha.github.io/English-Dictionary-by-Efatha/" }
+    { imgSrc: "image/efaculator1.png", imgAlt: "new1", titleHTML: "<b>Efaculator</b>", descHTML: "The Simple Calculator project delivers a user-friendly, web-based application for performing essential arithmetic operations, including addition, subtraction, multiplication, and division.", link: "https://efatha.github.io/Efaculator/", track: "development" },
+    { imgSrc: "image/Landing Page.png", imgAlt: "Movie Shelter", titleHTML: "<b>Movie Shelter</b>", descHTML: "I ensure that websites are compatible across different browsers, including Chrome, Firefox, Safari, and Edge, providing a consistent user experience. This project has demostrated my skills on handling APIs by implementing fetched Data in my web pages and tailor them smoothly", link: "https://efatha.github.io/Movie-shelter/", track: "development" },
+    { imgSrc: "image/HomeQuestEmailTemplate.png", imgAlt: "new3", titleHTML: "<b>HomeQuest-Email-Template</b>", descHTML: "Completed various freelance projects for clients, ranging from small business websites to custom web applications. Notably, I developed an 'Email Template HomeQuest' project, which involved creating a professional and user-friendly email design to enhance client communication. Each project involved close collaboration with clients to meet their specific needs.", link: "https://efatha.github.io/HomeQuest-Email-Template/", track: "design" },
+    { imgSrc: "image/SmartNote.png", imgAlt: "new4", titleHTML: "<b>MemoWise</b>", descHTML: "Memo Wise is a modern, intuitive note-taking and reminder web application designed to help users capture ideas, organize thoughts, and manage tasks effectively. Developed using HTML, CSS, and JavaScript, the project features a clean and responsive interface that allows users to create, edit, delete, and categorize notes seamlessly.", link: "https://stirring-alfajores-d31cd2.netlify.app/", track: "development" },
+    { imgSrc: "image/study.png", imgAlt: "new5", titleHTML: "<b>CommonBlog.com</b>", descHTML: "CommonBlog is a community-driven platform designed to encourage meaningful conversations, idea sharing, and collaboration among people with common interests.", link: "https://real-time-multi-user.onrender.com", track: "development" },
+    { imgSrc: "image/freepik__make-a-book-design-on-which-its-written-efathas-di__99477.jpeg", imgAlt: "English Dictionary", titleHTML: "<b>English Dictionary</b>", descHTML: "This English Dictionary web application provides accurate definitions through a responsive, user-focused interface connected to a dictionary API. It demonstrates practical API integration, clear information design, and accessible web development.", link: "https://efatha.github.io/English-Dictionary-by-Efatha/", track: "development" }
   ];
 
   const projectCatalog = [...original, ...page2];
   const pageSize = items.length;
-  const projectPages = [];
-  for (let index = 0; index < projectCatalog.length; index += pageSize) {
-    projectPages.push(projectCatalog.slice(index, index + pageSize));
-  }
-  totalPages = projectPages.length;
+  let projectPages = [];
+  let activeFilter = "all";
 
-  if (items.length !== 6) {
-    console.warn("Expected 6 project items but found", items.length, ". Script will still try to operate on what exists.");
+  function sourceForFilter() {
+    if (activeFilter === "all") return projectCatalog;
+    return projectCatalog.filter(project => project.track === activeFilter);
   }
-  const pagination = document.querySelector("#pagination");
-  if (pagination) {
+
+  function paintPagination() {
+    if (!pagination) return;
     pagination.innerHTML = [
       { label: "«", page: "previous" },
       ...projectPages.map((_, index) => ({ label: String(index + 1), page: index + 1 })),
       { label: "»", page: "next" }
     ].map(({ label, page }) => `<a href="#portfolio" class="efa-bar-item efa-button efa-hover-black" data-page="${page}">${label}</a>`).join("");
+  }
 
+  function rebuildPages() {
+    const source = sourceForFilter();
+    projectPages = [];
+    if (!source.length) projectPages = [[]];
+    for (let index = 0; index < source.length; index += pageSize) {
+      projectPages.push(source.slice(index, index + pageSize));
+    }
+    totalPages = projectPages.length;
+    paintPagination();
+  }
+
+  if (items.length !== 6) {
+    console.warn("Expected 6 project items but found", items.length, ". Script will still try to operate on what exists.");
+  }
+  const pagination = document.querySelector("#pagination");
+  rebuildPages();
+  if (pagination) {
     pagination.addEventListener("click", event => {
       const link = event.target.closest("a");
       if (!link) return;
@@ -312,9 +344,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function applyDataToItems(dataArray) {
+    const empty = document.getElementById("filter-empty");
+    if (empty) empty.hidden = dataArray.length > 0;
     items.forEach((el, idx) => {
       const data = dataArray[idx];
-      if (!data) return; // skip if no data provided
+      if (!data) {
+        el.hidden = true;
+        return;
+      }
+      el.hidden = false;
 
       // Keep each card's image and destination in sync with its carousel page.
       const img = el.querySelector("img");
@@ -353,6 +391,22 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPortfolioPage = renderPage;
   applyDataToItems(projectPages[0]);
   setActivePage(1);
+
+  document.querySelectorAll(".mobile-filters [data-filter]").forEach(button => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter || "all";
+      document.querySelectorAll(".mobile-filters [data-filter]").forEach(peer => {
+        const selected = peer === button;
+        peer.classList.toggle("is-active", selected);
+        peer.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+      rebuildPages();
+      currentPage = 1;
+      if (renderPortfolioPage) renderPortfolioPage(1);
+      const work = document.getElementById("work");
+      if (work) work.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 
   // Optional: keyboard left/right support
   document.addEventListener("keydown", (ev) => {
