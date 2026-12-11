@@ -272,20 +272,20 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   const photos = [
-    { imgSrc: "image/efatha-portrait.jpg", imgAlt: "Efatha Rutakaza standing by the flags", titleHTML: "<b>Portrait</b>", descHTML: "A photo of me outside, with the flags and palms behind me.", link: "#", track: "photos" },
+    { imgSrc: "image/efatha-portrait.jpg", imgAlt: "Efatha Rutakaza standing by the flags", titleHTML: "<b>Portrait</b>", descHTML: "An outdoor portrait captured in a beautiful setting, with palm trees and national flags in the background.", link: "#", track: "photos" },
     { imgSrc: "image/ai-training-book.jpg", imgAlt: "AI Training book by Efatha Rutakaza", titleHTML: "<b>AI Training</b>", descHTML: "A practical guide to build, train, and deploy intelligent models. The cover walks through machine learning basics, data preparation, model training and evaluation, and deployment.", link: "#", track: "photos" }
   ];
 
-  const projectCatalog = [...original, ...page2, ...photos];
+  const projectCatalog = [...original, ...page2];
   const pageSize = items.length;
   let projectPages = [];
   let activeFilter = "all";
 
   function sourceForFilter() {
+    if (activeFilter === "photos") return photos;
     if (activeFilter === "all") return projectCatalog;
     const groups = {
       design: ["design"],
-      photos: ["photos"],
       "art-ai": ["art", "ai"],
       art: ["art"],
       ai: ["ai"]
@@ -296,6 +296,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function paintPagination() {
     if (!pagination) return;
+    if (activeFilter === "photos") {
+      pagination.hidden = true;
+      return;
+    }
+    pagination.hidden = false;
     pagination.innerHTML = [
       { label: "«", page: "previous" },
       ...projectPages.map((_, index) => ({ label: String(index + 1), page: index + 1 })),
