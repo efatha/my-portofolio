@@ -3,7 +3,7 @@
 <title>Efatha Rutakaza | Portfolio</title>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="styles.css?v=mobilehero">
+<link rel="stylesheet" href="styles.css?v=lightbox">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
 <link rel="stylesheet" href="../../cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
@@ -45,15 +45,17 @@
     <div class="desktop-header">
       <a href="#"><img src="image/efathag.jpg" style="width:35%;" height="190px" class="efa-circle efa-right efa-margin efa-hide-large efa-hover-opacity" alt="efakamp"></a>
       <span class="efa-button efa-hide-large efa-xxlarge efa-hover-text-grey" onclick="efa_open()"><i class="fa fa-bars"></i></span>
-      <div class="efa-container">
-      <h1><b>My Portfolio</b></h1>
-      <div class="efa-section efa-bottombar efa-padding-16">
-        <span class="efa-margin-right">Filter:</span>
-        <button class="efa-button efa-black">ALL</button>
-        <button class="efa-button efa-white"><i class="fa fa-diamond efa-margin-right"></i>Design</button>
-        <button class="efa-button efa-white efa-hide-small"><i class="fa fa-photo efa-margin-right"></i>Photos</button>
-        <button class="efa-button efa-white efa-hide-small"><i class="fa fa-map-pin efa-margin-right"></i>Art</button>
-      </div>
+      <div class="desk-head">
+        <h1>My Portfolio</h1>
+        <div class="desk-filter-row">
+          <span class="desk-filter-label">Filter:</span>
+          <div class="desk-pills" role="toolbar" aria-label="Filter">
+            <button type="button" class="is-active" data-filter="all" aria-pressed="true">ALL</button>
+            <button type="button" data-filter="design" aria-pressed="false">Design</button>
+            <button type="button" data-filter="photos" aria-pressed="false">Photos</button>
+            <button type="button" data-filter="art-ai" aria-pressed="false">Art &amp; AI</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -398,6 +400,11 @@
 <!-- End page content -->
 </div>
 
+<div class="photo-lightbox" id="photo-lightbox" hidden>
+  <button type="button" class="photo-lightbox-close" aria-label="Close">&times;</button>
+  <img alt="">
+</div>
+
 <!--JavaScript-->
 <!--<script>
 // Script to open and close sidebar
@@ -412,7 +419,7 @@ function efa_close() {
 }
 </script>-->
 <script src="https://unpkg.com/scrollreveal"></script>
-<script src="index.js?v=mobilehero"></script>
+<script src="index.js?v=lightbox"></script>
 </body>
 
 <!-- Mirrored from www.efaschools.com/efacss/tryit.asp?filename=tryefacss_templates_portfolio&stacked=h by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 27 Jan 2020 01:36:24 GMT -->

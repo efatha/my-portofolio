@@ -264,21 +264,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const page2 = [
     { imgSrc: "image/efaculator1.png", imgAlt: "new1", titleHTML: "<b>Efaculator</b>", descHTML: "The Simple Calculator project delivers a user-friendly, web-based application for performing essential arithmetic operations, including addition, subtraction, multiplication, and division.", link: "https://efatha.github.io/Efaculator/", track: "development" },
-    { imgSrc: "image/Landing Page.png", imgAlt: "Movie Shelter", titleHTML: "<b>Movie Shelter</b>", descHTML: "I ensure that websites are compatible across different browsers, including Chrome, Firefox, Safari, and Edge, providing a consistent user experience. This project has demostrated my skills on handling APIs by implementing fetched Data in my web pages and tailor them smoothly", link: "https://efatha.github.io/Movie-shelter/", track: "development" },
+    { imgSrc: "image/Landing Page.png", imgAlt: "Movie Shelter", titleHTML: "<b>Movie Shelter</b>", descHTML: "I ensure that websites are compatible across different browsers, including Chrome, Firefox, Safari, and Edge, providing a consistent user experience. This project has demostrated my skills on handling APIs by implementing fetched Data in my web pages and tailor them smoothly", link: "https://efatha.github.io/Movie-shelter/", track: "art" },
     { imgSrc: "image/HomeQuestEmailTemplate.png", imgAlt: "new3", titleHTML: "<b>HomeQuest-Email-Template</b>", descHTML: "Completed various freelance projects for clients, ranging from small business websites to custom web applications. Notably, I developed an 'Email Template HomeQuest' project, which involved creating a professional and user-friendly email design to enhance client communication. Each project involved close collaboration with clients to meet their specific needs.", link: "https://efatha.github.io/HomeQuest-Email-Template/", track: "design" },
     { imgSrc: "image/SmartNote.png", imgAlt: "new4", titleHTML: "<b>MemoWise</b>", descHTML: "Memo Wise is a modern, intuitive note-taking and reminder web application designed to help users capture ideas, organize thoughts, and manage tasks effectively. Developed using HTML, CSS, and JavaScript, the project features a clean and responsive interface that allows users to create, edit, delete, and categorize notes seamlessly.", link: "https://stirring-alfajores-d31cd2.netlify.app/", track: "development" },
     { imgSrc: "image/study.png", imgAlt: "new5", titleHTML: "<b>CommonBlog.com</b>", descHTML: "CommonBlog is a community-driven platform designed to encourage meaningful conversations, idea sharing, and collaboration among people with common interests.", link: "https://real-time-multi-user.onrender.com", track: "development" },
-    { imgSrc: "image/freepik__make-a-book-design-on-which-its-written-efathas-di__99477.jpeg", imgAlt: "English Dictionary", titleHTML: "<b>English Dictionary</b>", descHTML: "This English Dictionary web application provides accurate definitions through a responsive, user-focused interface connected to a dictionary API. It demonstrates practical API integration, clear information design, and accessible web development.", link: "https://efatha.github.io/English-Dictionary-by-Efatha/", track: "development" }
+    { imgSrc: "image/freepik__make-a-book-design-on-which-its-written-efathas-di__99477.jpeg", imgAlt: "English Dictionary", titleHTML: "<b>English Dictionary</b>", descHTML: "This English Dictionary web application provides accurate definitions through a responsive, user-focused interface connected to a dictionary API. It demonstrates practical API integration, clear information design, and accessible web development.", link: "https://efatha.github.io/English-Dictionary-by-Efatha/", track: "art" }
   ];
 
-  const projectCatalog = [...original, ...page2];
+  const photos = [
+    { imgSrc: "image/efatha-portrait.jpg", imgAlt: "Efatha Rutakaza standing by the flags", titleHTML: "<b>Portrait</b>", descHTML: "A photo of me outside, with the flags and palms behind me.", link: "#", track: "photos" },
+    { imgSrc: "image/ai-training-book.jpg", imgAlt: "AI Training book by Efatha Rutakaza", titleHTML: "<b>AI Training</b>", descHTML: "A practical guide to build, train, and deploy intelligent models. The cover walks through machine learning basics, data preparation, model training and evaluation, and deployment.", link: "#", track: "photos" }
+  ];
+
+  const projectCatalog = [...original, ...page2, ...photos];
   const pageSize = items.length;
   let projectPages = [];
   let activeFilter = "all";
 
   function sourceForFilter() {
     if (activeFilter === "all") return projectCatalog;
-    return projectCatalog.filter(project => project.track === activeFilter);
+    const groups = {
+      design: ["design"],
+      photos: ["photos"],
+      "art-ai": ["art", "ai"],
+      art: ["art"],
+      ai: ["ai"]
+    };
+    const tracks = groups[activeFilter] || [activeFilter];
+    return projectCatalog.filter(project => tracks.includes(project.track));
   }
 
   function paintPagination() {
@@ -353,6 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
       el.hidden = false;
+      el.dataset.track = data.track || "";
 
       // Keep each card's image and destination in sync with its carousel page.
       const img = el.querySelector("img");
@@ -392,20 +406,59 @@ document.addEventListener("DOMContentLoaded", () => {
   applyDataToItems(projectPages[0]);
   setActivePage(1);
 
-  document.querySelectorAll(".mobile-filters [data-filter]").forEach(button => {
+  document.querySelectorAll(".mobile-filters [data-filter], .desk-pills [data-filter]").forEach(button => {
     button.addEventListener("click", () => {
       activeFilter = button.dataset.filter || "all";
-      document.querySelectorAll(".mobile-filters [data-filter]").forEach(peer => {
-        const selected = peer === button;
+      document.querySelectorAll(".mobile-filters [data-filter], .desk-pills [data-filter]").forEach(peer => {
+        const selected = peer.dataset.filter === activeFilter;
         peer.classList.toggle("is-active", selected);
         peer.setAttribute("aria-pressed", selected ? "true" : "false");
       });
       rebuildPages();
       currentPage = 1;
       if (renderPortfolioPage) renderPortfolioPage(1);
-      const work = document.getElementById("work");
-      if (work) work.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.matchMedia("(max-width: 992px)").matches) {
+        const work = document.getElementById("work");
+        if (work) work.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
+  });
+
+  const lightbox = document.getElementById("photo-lightbox");
+  const lightboxImage = lightbox ? lightbox.querySelector("img") : null;
+  const lightboxClose = lightbox ? lightbox.querySelector(".photo-lightbox-close") : null;
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function openLightbox(src, alt) {
+    if (!lightbox || !lightboxImage) return;
+    lightboxImage.src = src;
+    lightboxImage.alt = alt || "";
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  document.querySelector(".efa-main").addEventListener("click", event => {
+    const card = event.target.closest(".efa-third");
+    if (!card || card.dataset.track !== "photos") return;
+    const image = card.querySelector("img");
+    if (!image) return;
+    event.preventDefault();
+    openLightbox(image.getAttribute("src"), image.getAttribute("alt"));
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeLightbox();
   });
 
   // Optional: keyboard left/right support
